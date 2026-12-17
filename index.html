@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual Household Bills &amp; Subscription Audit Planner — Free Local Tool</title>
+<meta name="description" content="Audit subscriptions and irregular household bills locally in your browser. See monthly equivalents, annual costs, and a 12-month bill calendar without connecting a bank account.">
+<meta name="keywords" content="subscription audit, annual bills planner, household bill calendar, irregular expenses, renewal tracker">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#245648">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Annual Household Bills &amp; Subscription Audit Planner">
+<meta property="og:description" content="A free, local-first tool for subscriptions and irregular household bills. No bank connection and no data collection on this page.">
+<meta property="og:site_name" content="Annual Bills &amp; Subscription Audit">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Annual Household Bills &amp; Subscription Audit Planner">
+<meta name="twitter:description" content="See monthly equivalents, annual costs, and the next 12 months of household bills — locally in your browser.">
+<!-- Before deployment: add the final canonical URL and og:url/og:image using the real deployed domain. Do not publish placeholder URLs. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23245648'/%3E%3Cpath d='M18 20h28M18 32h28M18 44h18' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{--ink:#21312b;--muted:#5b6d65;--green:#2f6f5e;--green-dark:#245648;--mint:#eef5f1;--cream:#fff7ea;--line:#cbd8d2;--paper:#fffdf8;--red:#9b3a32;--amber:#9a5b24;--shadow:0 18px 50px rgba(33,49,43,.12)}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#eaf2ee 0,#f7f4ec 420px,#f7f4ec 100%)}
+  a{color:var(--green-dark)} button,input,select,textarea{font:inherit} button{cursor:pointer} button:disabled{cursor:not-allowed;opacity:.58}
+  .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:34px 0 56px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:28px;align-items:end;margin-bottom:24px}
+  .eyebrow{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0 0 10px}
+  h1{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.98;letter-spacing:-.045em;margin:0;max-width:760px}
+  .lede{font-size:1.12rem;line-height:1.65;color:var(--muted);max-width:720px;margin:18px 0 0}
+  .privacy{background:rgba(255,253,248,.88);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .privacy h2{font-size:1rem;margin:0 0 8px}.privacy p{margin:0;color:var(--muted);line-height:1.55}.privacy strong{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.45fr);gap:22px;align-items:start}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 32px rgba(33,49,43,.08);margin-bottom:22px}
+  .card h2{font-size:1.35rem;letter-spacing:-.02em;margin:0 0 8px}.card h3{margin:0 0 10px}.sub{color:var(--muted);line-height:1.55;margin:0 0 18px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:.9rem;font-weight:750}
+  input,select,textarea{width:100%;border:1px solid #aebfb7;border-radius:12px;background:white;padding:11px 12px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,111,94,.16)}
+  .hint{font-size:.84rem;color:var(--muted);line-height:1.45}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{border:1px solid var(--green);border-radius:999px;padding:11px 17px;font-weight:800;background:white;color:var(--green-dark)}.btn.primary{background:var(--green);color:white}.btn.primary:hover{background:var(--green-dark)}.btn.ghost{border-color:var(--line);color:var(--ink)}.btn.danger{border-color:#e0b7b2;color:var(--red)}.btn.small{padding:7px 11px;font-size:.88rem}
+  .message{display:none;border-radius:14px;padding:12px 14px;margin-top:16px;line-height:1.5}.message.show{display:block}.message.error{background:#fcebe8;color:#7d2d26}.message.success{background:var(--mint);color:var(--green-dark)}
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:var(--mint);border-radius:16px;padding:16px;min-height:104px}.metric span{display:block;color:var(--muted);font-size:.86rem;font-weight:750;line-height:1.35}.metric strong{display:block;font-size:clamp(1.35rem,2.4vw,2rem);letter-spacing:-.035em;margin-top:8px}.metric small{color:var(--muted)}
+  .toolbar{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar .actions{margin:0}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}table{width:100%;border-collapse:collapse;min-width:760px;background:white}th,td{padding:12px;text-align:left;border-bottom:1px solid #e2eae6;vertical-align:top}th{background:var(--green);color:white;font-size:.86rem}td{line-height:1.4}tbody tr:last-child td{border-bottom:0}.num{text-align:right;white-space:nowrap}.tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.8rem;font-weight:800;background:var(--mint);color:var(--green-dark)}.tag.cancel{background:#fcebe8;color:var(--red)}.tag.review{background:var(--cream);color:var(--amber)}
+  .empty{border:1.5px dashed #aebfb7;border-radius:16px;padding:26px;text-align:center;color:var(--muted);line-height:1.6;background:#fbfaf6}.empty strong{color:var(--ink)}
+  .months{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.month{border:1px solid var(--line);border-radius:16px;padding:16px;background:white;min-height:150px}.month header{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e2eae6;padding-bottom:10px;margin-bottom:10px}.month h3{font-size:1rem;margin:0}.month .total{font-weight:850;white-space:nowrap}.month ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}.month li{display:flex;justify-content:space-between;gap:12px;line-height:1.35}.month li small{display:block;color:var(--muted)}.month .none{color:var(--muted)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}.waitlist{background:linear-gradient(135deg,#245648,#2f6f5e);color:white;border:0}.waitlist .sub{color:#d9e9e1}.waitlist .price{font-size:2.2rem;font-weight:900;letter-spacing:-.04em}.waitlist input{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:white}.waitlist input::placeholder{color:#cfe0d8}.waitlist .btn{background:white;color:var(--green-dark);border-color:white}
+  .fine{font-size:.88rem;line-height:1.6;color:var(--muted)}footer{color:var(--muted);line-height:1.65;font-size:.92rem;margin-top:8px}
+  @media(max-width:900px){.hero,.grid,.split{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}.months{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.wrap{width:min(100% - 20px,1180px);padding-top:22px}.card{padding:18px}form,.summary,.months{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{gap:18px}}
+  @media print{body{background:white}.wrap{width:100%;padding:0}.privacy,.no-print{display:none!important}.card{box-shadow:none;break-inside:avoid}.grid,.hero,.split{display:block}h1{font-size:32pt}.months{grid-template-columns:repeat(3,1fr)}}
+
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px}.brand{font-weight:900;letter-spacing:-.02em}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{text-decoration:none;font-weight:750;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.75)}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hero-actions a{text-decoration:none}.trustline{color:var(--muted);font-size:.92rem;margin-top:14px}
+  .section-head{max-width:780px;margin-bottom:18px}.section-head h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;margin:0 0 10px}.section-head p{color:var(--muted);line-height:1.65;margin:0}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{border:1px solid var(--line);border-radius:16px;padding:18px;background:white}.feature h3{margin:0 0 8px}.feature p{margin:0;color:var(--muted);line-height:1.55}
+  .sample-note{background:var(--cream);border:1px solid #ead9b8;border-radius:16px;padding:16px 18px;line-height:1.6;margin-bottom:16px}
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding:0;margin:0;list-style:none}.checklist li{line-height:1.55;padding-left:26px;position:relative}.checklist li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+  .price-row{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0}.price-row .price{font-size:2.6rem;font-weight:900;letter-spacing:-.045em;line-height:1}.badge{display:inline-block;border-radius:999px;background:var(--cream);color:var(--amber);font-weight:850;padding:5px 10px;font-size:.85rem}
+  details{border-top:1px solid var(--line);padding:16px 0}details:last-child{border-bottom:1px solid var(--line)}summary{font-weight:850;cursor:pointer}details p{color:var(--muted);line-height:1.65;margin:10px 0 0}
+  @media(max-width:900px){.feature-grid{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav no-print" aria-label="Page sections">
+    <div class="brand">Annual Bills &amp; Subscription Audit</div>
+    <div class="navlinks"><a href="#tool">Free tool</a><a href="#example">Fictional example</a><a href="#full-planner">Planned full planner</a><a href="#faq">FAQ</a></div>
+  </nav>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Free local-first household tool</p>
+      <h1>Annual Household Bills &amp; Subscription Audit Planner</h1>
+      <p class="lede">Find the irregular bills and renewals that break a monthly budget — without connecting your bank. Add each item once, compare its monthly equivalent and annual cost, then preview the next 12 months.</p>
+      <div class="hero-actions no-print"><a class="btn primary" href="#tool">Try the free audit tool</a><a class="btn" href="#full-planner">See the planned $15 planner</a></div>
+      <p class="trustline">No account. No bank connection. No data collection on this page.</p>
+    </div>
+    <aside class="privacy" aria-label="Privacy note">
+      <h2>Private by design</h2>
+      <p><strong>This page works offline and sends nothing anywhere.</strong> Entries stay in this browser tab's memory only. Refreshing or closing the tab clears them. Do not enter passwords, card numbers, or account credentials.</p>
+    </aside>
+  </header>
+
+  <main class="grid" id="tool">
+    <section class="card no-print" aria-labelledby="add-title">
+      <h2 id="add-title">Add a bill or subscription</h2>
+      <p class="sub">Enter the amount charged in one billing period. The tool converts it to a monthly equivalent and an annual cost.</p>
+      <form id="item-form" novalidate>
+        <div class="field full"><label for="name">Name</label><input id="name" name="name" autocomplete="off" placeholder="e.g. Cloud storage"></div>
+        <div class="field"><label for="type">Type</label><select id="type" name="type"><option value="Subscription">Subscription</option><option value="Annual bill">Annual bill</option><option value="Household bill">Household bill</option></select></div>
+        <div class="field"><label for="category">Category</label><input id="category" name="category" autocomplete="off" placeholder="e.g. Software"></div>
+        <div class="field"><label for="amount">Amount per period</label><input id="amount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <div class="field"><label for="frequency">Frequency</label><select id="frequency" name="frequency"><option value="1">Monthly</option><option value="3">Every 3 months</option><option value="6">Every 6 months</option><option value="12" selected>Yearly</option><option value="24">Every 2 years</option><option value="0">One-time in next 12 months</option></select></div>
+        <div class="field"><label for="due">Next due date</label><input id="due" name="due" type="date"></div>
+        <div class="field"><label for="decision">Decision</label><select id="decision" name="decision"><option value="Keep">Keep</option><option value="Review">Review</option><option value="Cancel planned">Cancel planned</option></select></div>
+        <div class="field"><label for="currency">Currency symbol</label><select id="currency"><option value="$">USD $</option><option value="€">EUR €</option><option value="£">GBP £</option><option value="CA$">CAD CA$</option><option value="A$">AUD A$</option></select></div>
+        <div class="field"><label for="start-date">12-month view starts</label><input id="start-date" type="date"></div>
+        <div class="field full"><label for="notes">Notes <span class="hint">(optional)</span></label><textarea id="notes" rows="2" placeholder="Owner, renewal reminder, or where to check the actual bill"></textarea></div>
+      </form>
+      <div class="actions">
+        <button class="btn primary" id="add-btn" type="button">Add item</button>
+        <button class="btn" id="example-btn" type="button">Load fictional example</button>
+        <button class="btn ghost" id="reset-form-btn" type="button">Clear form</button>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <p class="hint">Example data is fictional and only demonstrates the calculations. It does not represent a real household or a promised saving.</p>
+    </section>
+
+    <div>
+      <section class="card" aria-labelledby="summary-title">
+        <h2 id="summary-title">Your audit summary</h2>
+        <p class="sub" id="summary-sub">Add an item to calculate monthly equivalents, annual cost, and the next 12 months.</p>
+        <div class="summary">
+          <div class="metric"><span>Monthly equivalent</span><strong id="metric-monthly">$0.00</strong><small>All recorded items</small></div>
+          <div class="metric"><span>Annual cost</span><strong id="metric-annual">$0.00</strong><small>Monthly equivalent × 12</small></div>
+          <div class="metric"><span>Marked “Keep”</span><strong id="metric-keep">$0.00</strong><small>Annual cost</small></div>
+          <div class="metric"><span>Due in next 30 days</span><strong id="metric-next30">$0.00</strong><small id="metric-next30-count">0 payments</small></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="items-title">
+        <div class="toolbar">
+          <div><h2 id="items-title">Recorded items</h2><p class="sub" style="margin:0">Review each renewal and record your own decision.</p></div>
+          <div class="actions no-print">
+            <button class="btn small" id="csv-btn" type="button" disabled>Download CSV</button>
+            <button class="btn small" id="print-btn" type="button">Print</button>
+            <button class="btn small danger" id="clear-btn" type="button" disabled>Clear all</button>
+          </div>
+        </div>
+        <div id="items-empty" class="empty"><strong>No items yet.</strong><br>Add your first subscription or annual bill, or load the clearly labelled fictional example.</div>
+        <div class="table-wrap" id="items-table-wrap" hidden>
+          <table>
+            <thead><tr><th>Item</th><th>Frequency</th><th>Next due</th><th class="num">Per period</th><th class="num">Monthly equiv.</th><th class="num">Annual cost</th><th>Decision</th><th class="no-print">Action</th></tr></thead>
+            <tbody id="items-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="card" aria-labelledby="calendar-title">
+    <h2 id="calendar-title">Next 12 months</h2>
+    <p class="sub" id="calendar-sub">Payments are placed by due date. Recurring items are projected from the next due date you entered; always confirm actual dates and amounts with the provider.</p>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section class="card" id="example" aria-labelledby="example-title">
+    <div class="section-head"><p class="eyebrow">Fictional example</p><h2 id="example-title">What the audit makes visible</h2><p>The household below is invented only to demonstrate the format. These are not customer results, typical amounts, or promised savings.</p></div>
+    <div class="sample-note"><strong>Fictional example:</strong> a household records a $15 monthly video membership, $120 yearly cloud storage, a $45 quarterly fitness app marked “Cancel planned,” and a $900 yearly home-insurance renewal. The tool converts them to monthly equivalents and places each projected payment in the next-12-months calendar.</div>
+    <div class="feature-grid">
+      <div class="feature"><h3>Monthly equivalent</h3><p>Yearly and quarterly charges are shown as a monthly amount so they can be compared with regular monthly bills.</p></div>
+      <div class="feature"><h3>Renewal decisions</h3><p>Each item can be marked Keep, Review, or Cancel planned. The label does not cancel anything with a provider.</p></div>
+      <div class="feature"><h3>12-month calendar</h3><p>Projected due dates make clustered renewals visible before the month they arrive.</p></div>
+    </div>
+    <div class="actions no-print"><a class="btn" href="#tool">Load the fictional example in the tool</a></div>
+  </section>
+
+  <section class="card" id="full-planner" aria-labelledby="full-planner-title">
+    <div class="section-head"><p class="eyebrow">Planned full planner</p><h2 id="full-planner-title">For households that want the complete workbook</h2><p>The free tool is for a quick audit. A fuller downloadable planner is being considered for people who want reusable sheets, printable pages, and a monthly review routine.</p></div>
+    <ul class="checklist">
+      <li>Excel workbook for subscriptions, annual bills, and irregular household expenses</li>
+      <li>Google Sheets-compatible version or import instructions</li>
+      <li>Blank planner plus a clearly labelled fictional completed example</li>
+      <li>12-month household bill calendar</li>
+      <li>Subscription audit sheet with Keep / Review / Cancel planned decisions</li>
+      <li>Household owner and payment-responsibility fields</li>
+      <li>Monthly review and annual overview pages</li>
+      <li>US Letter printable PDF pages</li>
+      <li>Short setup guide and category checklist</li>
+      <li>Personal-use licence and clear file-format notes</li>
+    </ul>
+    <div class="price-row"><span class="price">$15</span><span><strong>one-time price being tested</strong><br><span class="hint">Not a current offer. Checkout and email waitlist are not open.</span></span><span class="badge">Validation placeholder</span></div>
+    <div class="actions no-print"><button class="btn primary" type="button" disabled aria-disabled="true">Checkout not open yet — static placeholder</button><a class="btn" href="#faq">Read the FAQ</a></div>
+    <p class="fine">This section is here to test whether the planned contents and $15 price are clear. No email address is collected, no order can be placed, and no payment is taken on this page.</p>
+    <div class="split" style="margin-top:18px">
+      <div><h3>A good fit if you…</h3><p class="sub">prefer a one-time template, do not want to connect a bank account, and mainly need to see renewals and irregular bills in one place.</p></div>
+      <div><h3>Not a fit if you need…</h3><p class="sub">automatic bank syncing, mobile push reminders, investment tracking, tax preparation, or personalised financial advice.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><p class="eyebrow">FAQ</p><h2 id="faq-title">Questions before you use it</h2></div>
+    <details><summary>Does this page collect or upload my bills?</summary><p>No. The free tool runs locally in your browser tab. Entries are kept in tab memory only and are cleared when you refresh or close the tab. This page does not collect email addresses.</p></details>
+    <details><summary>Do I need to connect a bank account or install an app?</summary><p>No. You enter bills and subscriptions manually. There is no bank connection, account, or app installation for the free tool.</p></details>
+    <details><summary>What does “Cancel planned” do?</summary><p>It only labels the item in your audit. It does not contact a provider or cancel a subscription. Always confirm cancellation steps, dates, and refund terms with the provider.</p></details>
+    <details><summary>Is the $15 full planner available to buy?</summary><p>Not yet. The $15 figure is a price hypothesis being validated. The checkout button is a disabled static placeholder, and no payment can be taken here.</p></details>
+    <details><summary>What formats would the full planner use?</summary><p>The planned formats are an Excel workbook, a Google Sheets-compatible version or import instructions, and a US Letter printable PDF. Final contents will be listed before any future checkout opens.</p></details>
+    <details><summary>Would I need Notion?</summary><p>No. The planned planner is based on spreadsheet and printable files, not Notion.</p></details>
+    <details><summary>What would the licence allow?</summary><p>The intended licence is personal household use. Resale, redistribution, and sharing the files as your own product would not be allowed. Final licence wording will be shown before purchase if checkout opens.</p></details>
+    <details><summary>What about refunds?</summary><p>No checkout is open, so there is currently nothing to refund. If a paid version launches, the refund terms will be stated before purchase and handled through the checkout provider’s process.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. This is a record-keeping and planning tool only. It does not provide financial, tax, investment, insurance, or legal advice and does not promise savings.</p></details>
+  </section>
+
+  <section class="split">
+    <div class="card">
+      <h2>How to use this audit</h2>
+      <p class="sub">1. Check payment records, app-store subscriptions, renewal emails, and provider account pages.<br>2. Add the amount charged in one period, not a pre-divided monthly amount.<br>3. Mark each item Keep, Review, or Cancel planned.<br>4. Recheck the next 30 days before each renewal.</p>
+      <p class="fine">“Cancel planned” only labels an item in this planner. It does not cancel anything, and the annual amount shown for those items is not a guaranteed saving.</p>
+    </div>
+    <div class="card waitlist" aria-labelledby="waitlist-title">
+      <p class="eyebrow" style="color:#bfe0d2">Price-test placeholder</p>
+      <h2 id="waitlist-title">Interested in the full planner?</h2>
+      <p class="sub">A fuller workbook and printable planner are being considered, including a 12-month bill calendar, subscription audit sheets, household owner fields, and a monthly review page.</p>
+      <p><span class="price">$15</span> <span>one-time price hypothesis</span></p>
+      <form aria-label="Waitlist placeholder">
+        <div class="field full"><label for="waitlist-email">Email waitlist</label><input id="waitlist-email" type="email" placeholder="Waitlist is not open yet" disabled></div>
+      </form>
+      <div class="actions"><button class="btn" type="button" disabled>Waitlist not open yet</button></div>
+      <p class="fine" style="color:#d9e9e1">Static placeholder only: no email is collected, no checkout is open, and no payment can be taken on this page. The $15 figure is a price to validate, not a current offer.</p>
+    </div>
+  </section>
+
+  <footer>
+    This is a record-keeping and planning tool only. It does not provide financial, tax, investment, insurance, or legal advice, and it does not promise savings or prevent missed payments. Confirm amounts, renewal dates, cancellation terms, and refunds with each provider.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const state = { items: [], nextId: 1 };
+  const freqLabels = {"0":"One-time","1":"Monthly","3":"Every 3 months","6":"Every 6 months","12":"Yearly","24":"Every 2 years"};
+
+  function todayISO(){
+    const d=new Date(); const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+    return local.toISOString().slice(0,10);
+  }
+  function parseDate(value){
+    if(!value) return null;
+    const parts=value.split("-").map(Number);
+    if(parts.length!==3 || parts.some(Number.isNaN)) return null;
+    return new Date(parts[0],parts[1]-1,parts[2]);
+  }
+  function iso(date){
+    const y=date.getFullYear(), m=String(date.getMonth()+1).padStart(2,"0"), d=String(date.getDate()).padStart(2,"0");
+    return `${y}-${m}-${d}`;
+  }
+  function addMonthsClamped(date, months, anchorDay){
+    const target=new Date(date.getFullYear(),date.getMonth()+months,1);
+    const lastDay=new Date(target.getFullYear(),target.getMonth()+1,0).getDate();
+    target.setDate(Math.min(anchorDay || date.getDate(),lastDay));
+    return target;
+  }
+  function money(value){
+    const symbol=$("currency").value;
+    return symbol + Number(value || 0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function monthlyEquivalent(item){
+    if(item.frequency===0) return item.amount/12;
+    return item.amount/item.frequency;
+  }
+  function annualCost(item){ return monthlyEquivalent(item)*12; }
+  function showMessage(text,type){
+    const box=$("message"); box.textContent=text; box.className="message show "+(type||"success");
+  }
+  function clearMessage(){ const box=$("message"); box.textContent=""; box.className="message"; }
+  function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function occurrences(item,start,end){
+    const due=parseDate(item.due); if(!due) return [];
+    if(item.frequency===0) return (due>=start && due<end) ? [due] : [];
+    let current=new Date(due); const anchor=due.getDate(); let guard=0;
+    while(current<start && guard<240){ current=addMonthsClamped(current,item.frequency,anchor); guard++; }
+    const dates=[];
+    while(current<end && guard<300){ dates.push(new Date(current)); current=addMonthsClamped(current,item.frequency,anchor); guard++; }
+    return dates;
+  }
+  function schedule(){
+    const start=parseDate($("start-date").value) || parseDate(todayISO());
+    const end=addMonthsClamped(start,12,start.getDate());
+    const months=[];
+    for(let i=0;i<12;i++){
+      const monthStart=new Date(start.getFullYear(),start.getMonth()+i,1);
+      months.push({key:`${monthStart.getFullYear()}-${monthStart.getMonth()}`,label:monthStart.toLocaleDateString(undefined,{month:"long",year:"numeric"}),items:[],total:0});
+    }
+    state.items.forEach(item=>{
+      occurrences(item,start,end).forEach(date=>{
+        const idx=(date.getFullYear()-start.getFullYear())*12+(date.getMonth()-start.getMonth());
+        if(idx>=0 && idx<12){ months[idx].items.push({item,date}); months[idx].total+=item.amount; }
+      });
+    });
+    months.forEach(m=>m.items.sort((a,b)=>a.date-b.date || a.item.name.localeCompare(b.item.name)));
+    return {start,end,months};
+  }
+  function render(){
+    const monthly=state.items.reduce((sum,item)=>sum+monthlyEquivalent(item),0);
+    const annual=state.items.reduce((sum,item)=>sum+annualCost(item),0);
+    const keep=state.items.filter(i=>i.decision==="Keep").reduce((sum,item)=>sum+annualCost(item),0);
+    const sched=schedule();
+    const next30End=new Date(sched.start); next30End.setDate(next30End.getDate()+30);
+    let next30Total=0,next30Count=0;
+    state.items.forEach(item=>occurrences(item,sched.start,next30End).forEach(()=>{next30Total+=item.amount;next30Count++;}));
+    $("metric-monthly").textContent=money(monthly);
+    $("metric-annual").textContent=money(annual);
+    $("metric-keep").textContent=money(keep);
+    $("metric-next30").textContent=money(next30Total);
+    $("metric-next30-count").textContent=`${next30Count} payment${next30Count===1?"":"s"} from ${iso(sched.start)}`;
+    $("summary-sub").textContent=state.items.length ? `${state.items.length} item${state.items.length===1?"":"s"} recorded. Amounts use the selected currency symbol only; no exchange-rate conversion is performed.` : "Add an item to calculate monthly equivalents, annual cost, and the next 12 months.";
+    $("csv-btn").disabled=!state.items.length;
+    $("clear-btn").disabled=!state.items.length;
+    $("items-empty").hidden=!!state.items.length;
+    $("items-table-wrap").hidden=!state.items.length;
+    $("items-body").innerHTML=state.items.map(item=>{
+      const tagClass=item.decision==="Cancel planned"?"tag cancel":item.decision==="Review"?"tag review":"tag";
+      const meta=[item.type,item.category,item.notes].filter(Boolean).map(escapeHTML).join(" · ");
+      return `<tr><td><strong>${escapeHTML(item.name)}</strong>${meta?`<br><span class="hint">${meta}</span>`:""}</td><td>${freqLabels[String(item.frequency)]}</td><td>${escapeHTML(item.due)}</td><td class="num">${money(item.amount)}</td><td class="num">${money(monthlyEquivalent(item))}</td><td class="num">${money(annualCost(item))}</td><td><span class="${tagClass}">${escapeHTML(item.decision)}</span></td><td class="no-print"><button class="btn small danger" type="button" data-remove="${item.id}">Remove</button></td></tr>`;
+    }).join("");
+    document.querySelectorAll("[data-remove]").forEach(btn=>btn.addEventListener("click",()=>{
+      state.items=state.items.filter(item=>item.id!==Number(btn.dataset.remove)); render(); showMessage("Item removed.","success");
+    }));
+    $("calendar-sub").textContent=`Showing ${iso(sched.start)} to ${iso(new Date(sched.end.getTime()-86400000))}. Recurring items are projected from the next due date you entered; always confirm actual dates and amounts with the provider.`;
+    $("months").innerHTML=sched.months.map(month=>{
+      const list=month.items.length ? `<ul>${month.items.map(({item,date})=>`<li><span>${escapeHTML(item.name)}<small>${iso(date)} · ${escapeHTML(item.decision)}</small></span><strong>${money(item.amount)}</strong></li>`).join("")}</ul>` : `<p class="none">No recorded payments.</p>`;
+      return `<article class="month"><header><h3>${escapeHTML(month.label)}</h3><span class="total">${money(month.total)}</span></header>${list}</article>`;
+    }).join("");
+  }
+  function readForm(){
+    return {
+      name:$("name").value.trim(), type:$("type").value, category:$("category").value.trim(),
+      amount:Number($("amount").value), frequency:Number($("frequency").value), due:$("due").value,
+      decision:$("decision").value, notes:$("notes").value.trim()
+    };
+  }
+  function validate(item){
+    if(!item.name) return "Enter a name for the bill or subscription.";
+    if(!Number.isFinite(item.amount) || item.amount<0 || $("amount").value==="") return "Enter an amount of 0 or more.";
+    if(!parseDate(item.due)) return "Choose the next due date.";
+    return "";
+  }
+  function addItem(item){
+    const error=validate(item); if(error){showMessage(error,"error");return false;}
+    state.items.push({id:state.nextId++,...item}); render(); return true;
+  }
+  function resetForm(){
+    ["name","category","amount","notes"].forEach(id=>$(id).value="");
+    $("type").value="Subscription"; $("frequency").value="12"; $("decision").value="Keep"; $("due").value=todayISO(); clearMessage(); $("name").focus();
+  }
+  function loadExample(){
+    const start=parseDate($("start-date").value || todayISO());
+    const d1=addMonthsClamped(start,0,15); if(d1<start)d1.setMonth(d1.getMonth()+1);
+    const d2=addMonthsClamped(start,2,1); const d3=addMonthsClamped(start,1,10); const d4=addMonthsClamped(start,5,20);
+    const examples=[
+      {name:"Fictional example: Video membership",type:"Subscription",category:"Entertainment",amount:15,frequency:1,due:iso(d1),decision:"Keep",notes:"Fictional data only"},
+      {name:"Fictional example: Cloud storage",type:"Subscription",category:"Software",amount:120,frequency:12,due:iso(d2),decision:"Review",notes:"Fictional data only"},
+      {name:"Fictional example: Fitness app",type:"Subscription",category:"Health",amount:45,frequency:3,due:iso(d3),decision:"Cancel planned",notes:"Fictional data only"},
+      {name:"Fictional example: Home insurance renewal",type:"Annual bill",category:"Housing",amount:900,frequency:12,due:iso(d4),decision:"Keep",notes:"Fictional data only; check the real policy"}
+    ];
+    examples.forEach(item=>state.items.push({id:state.nextId++,...item}));
+    render(); showMessage("Fictional example loaded. The names, amounts, and dates are invented only to demonstrate the tool.","success");
+  }
+  function downloadCSV(){
+    const rows=[["Name","Type","Category","Amount per period","Frequency","Next due date","Monthly equivalent","Annual cost","Decision","Notes"]];
+    state.items.forEach(item=>rows.push([item.name,item.type,item.category,item.amount.toFixed(2),freqLabels[String(item.frequency)],item.due,monthlyEquivalent(item).toFixed(2),annualCost(item).toFixed(2),item.decision,item.notes]));
+    const csv=rows.map(row=>row.map(value=>`"${String(value??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+    const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob); const a=document.createElement("a");
+    a.href=url; a.download="annual-bills-subscription-audit.csv"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+
+  $("start-date").value=todayISO(); $("due").value=todayISO();
+  $("add-btn").addEventListener("click",()=>{ if(addItem(readForm())){showMessage("Item added. Summary and 12-month view updated.","success"); resetForm();} });
+  $("example-btn").addEventListener("click",loadExample);
+  $("reset-form-btn").addEventListener("click",resetForm);
+  $("clear-btn").addEventListener("click",()=>{state.items=[];render();showMessage("All items cleared from this tab.","success");});
+  $("csv-btn").addEventListener("click",downloadCSV);
+  $("print-btn").addEventListener("click",()=>window.print());
+  $("currency").addEventListener("change",render);
+  $("start-date").addEventListener("change",render);
+  render();
+})();
+</script>
+</body>
+</html>
